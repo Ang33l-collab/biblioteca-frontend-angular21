@@ -1,307 +1,1312 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <span class="navbar-brand fw-bold">
-            Sistema Biblioteca - Angular 21
-        </span>
+<!-- ================================================= -->
+<!-- BARRA DE NAVEGACIÓN                               -->
+<!-- ================================================= -->
 
-        <span class="navbar-text text-light">
-            Módulo de Préstamos
-        </span>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid px-lg-4">
+
+    <button
+      type="button"
+      class="navbar-brand btn btn-link text-decoration-none fw-bold"
+      (click)="cambiarSeccion('inicio')">
+      Biblioteca Angular 21
+    </button>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menuPrincipal">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div
+      id="menuPrincipal"
+      class="collapse navbar-collapse">
+
+      <div class="navbar-nav ms-auto">
+
+        <button
+          type="button"
+          class="nav-link btn btn-link"
+          [class.active]="seccionActiva === 'inicio'"
+          (click)="cambiarSeccion('inicio')">
+          Inicio
+        </button>
+
+        <button
+          type="button"
+          class="nav-link btn btn-link"
+          [class.active]="seccionActiva === 'usuarios'"
+          (click)="cambiarSeccion('usuarios')">
+          Usuarios
+        </button>
+
+        <button
+          type="button"
+          class="nav-link btn btn-link"
+          [class.active]="seccionActiva === 'libros'"
+          (click)="cambiarSeccion('libros')">
+          Libros
+        </button>
+
+        <button
+          type="button"
+          class="nav-link btn btn-link"
+          [class.active]="seccionActiva === 'prestamos'"
+          (click)="cambiarSeccion('prestamos')">
+          Préstamos
+        </button>
+
+      </div>
     </div>
+  </div>
 </nav>
 
-<div class="container mt-4">
+<main class="container-fluid px-lg-4 py-4">
 
-    <div class="row mb-4">
-        <div class="col-md-12 text-center">
-            <h1>Préstamos y Consultas</h1>
-            <p class="text-muted">
-                Frontend Angular consumiendo las APIs de usuarios, libros y préstamos
-            </p>
-        </div>
+  <!-- ALERTAS -->
+
+  <div
+    *ngIf="mensaje"
+    class="alert shadow-sm"
+    [ngClass]="'alert-' + tipoMensaje">
+
+    <div class="d-flex justify-content-between align-items-center">
+      <span>{{ mensaje }}</span>
+
+      <button
+        type="button"
+        class="btn-close"
+        (click)="mensaje = ''">
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================= -->
+  <!-- INICIO                                            -->
+  <!-- ================================================= -->
+
+  <section *ngIf="seccionActiva === 'inicio'">
+
+    <div class="encabezado-seccion text-center mb-4">
+      <h1>Sistema Web de Biblioteca</h1>
+
+      <p class="text-muted mb-0">
+        Versión completa desarrollada con Angular 21
+      </p>
     </div>
 
-    <div *ngIf="mensaje" class="alert alert-{{ tipoMensaje }} alert-dismissible fade show">
-        {{ mensaje }}
-        <button type="button" class="btn-close" (click)="mensaje = ''"></button>
+    <div class="row g-4 mb-4">
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="card tarjeta-resumen shadow-sm h-100">
+          <div class="card-body text-center">
+            <p class="text-muted mb-2">Usuarios activos</p>
+            <h2>{{ usuariosActivos.length }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="card tarjeta-resumen shadow-sm h-100">
+          <div class="card-body text-center">
+            <p class="text-muted mb-2">Total de libros</p>
+            <h2>{{ libros.length }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="card tarjeta-resumen shadow-sm h-100">
+          <div class="card-body text-center">
+            <p class="text-muted mb-2">Libros disponibles</p>
+            <h2>{{ librosDisponibles.length }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="card tarjeta-resumen shadow-sm h-100">
+          <div class="card-body text-center">
+            <p class="text-muted mb-2">Préstamos activos</p>
+            <h2>{{ prestamosActivos.length }}</h2>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- RESUMEN -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <h5>Total de libros</h5>
-                    <h2>{{ libros.length }}</h2>
-                </div>
-            </div>
-        </div>
+    <div class="row g-4">
 
-        <div class="col-md-4">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <h5>Libros disponibles</h5>
-                    <h2>{{ librosDisponibles().length }}</h2>
-                </div>
-            </div>
-        </div>
+      <div class="col-lg-8">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-dark text-white">
+            Funciones disponibles
+          </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <h5>Préstamos activos</h5>
-                    <h2>{{ prestamosActivos.length }}</h2>
-                </div>
-            </div>
-        </div>
-    </div>
+          <div class="card-body">
 
-    <!-- FORMULARIO DE PRÉSTAMO -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-dark text-white">
-            Solicitar préstamo
-        </div>
+            <div class="row g-3">
 
-        <div class="card-body">
-            <form (ngSubmit)="solicitarPrestamo()">
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="modulo-inicio w-100"
+                  (click)="cambiarSeccion('usuarios')">
 
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Alumno</label>
-                        <select class="form-select" [(ngModel)]="nuevoPrestamo.id_usuario" name="id_usuario">
-                            <option [ngValue]="0">Seleccione un alumno</option>
-                            <option *ngFor="let alumno of alumnos" [ngValue]="alumno.id_usuario">
-                                {{ alumno.nombre }} {{ alumno.apellido_paterno }} - {{ alumno.email }}
-                            </option>
-                        </select>
-                    </div>
+                  <h5>Usuarios</h5>
 
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Libro</label>
-                        <select class="form-select" [(ngModel)]="nuevoPrestamo.id_libro" name="id_libro">
-                            <option [ngValue]="0">Seleccione un libro</option>
-                            <option *ngFor="let libro of librosDisponibles()" [ngValue]="libro.id_libro">
-                                {{ libro.titulo }} - Disponibles: {{ libro.ejemplares_disponibles }}
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-                        <label class="form-label">Cantidad</label>
-                        <input 
-                            type="number" 
-                            class="form-control" 
-                            min="1"
-                            [(ngModel)]="nuevoPrestamo.cantidad"
-                            name="cantidad">
-                    </div>
-
-                    <div class="col-md-2 mb-3">
-                        <label class="form-label">Devolver el</label>
-                        <input 
-                            type="date" 
-                            class="form-control"
-                            [(ngModel)]="nuevoPrestamo.fecha_devolucion_estimada"
-                            name="fecha_devolucion_estimada">
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-success">
-                    Registrar préstamo
+                  <p>
+                    Registrar, editar, consultar y desactivar usuarios.
+                  </p>
                 </button>
+              </div>
 
-            </form>
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="modulo-inicio w-100"
+                  (click)="cambiarSeccion('libros')">
+
+                  <h5>Libros</h5>
+
+                  <p>
+                    Registrar, buscar, editar y controlar ejemplares.
+                  </p>
+                </button>
+              </div>
+
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="modulo-inicio w-100"
+                  (click)="cambiarSeccion('prestamos')">
+
+                  <h5>Préstamos</h5>
+
+                  <p>
+                    Registrar préstamos, devoluciones e historial.
+                  </p>
+                </button>
+              </div>
+
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-primary text-white">
+            Resumen general
+          </div>
+
+          <div class="card-body">
+            <p>
+              <strong>Alumnos activos:</strong>
+              {{ alumnosActivos.length }}
+            </p>
+
+            <p>
+              <strong>Libros agotados:</strong>
+              {{ librosAgotados.length }}
+            </p>
+
+            <p>
+              <strong>Préstamos devueltos:</strong>
+              {{ prestamosDevueltos.length }}
+            </p>
+
+            <p class="mb-0">
+              <strong>Préstamos vencidos:</strong>
+              {{ prestamosVencidos.length }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================= -->
+  <!-- USUARIOS                                          -->
+  <!-- ================================================= -->
+
+  <section *ngIf="seccionActiva === 'usuarios'">
+
+    <div class="encabezado-seccion mb-4">
+      <h1>Administración de usuarios</h1>
+
+      <p class="text-muted">
+        Consumo de la API Usuarios
+      </p>
     </div>
 
-    <!-- BUSCADOR DE LIBROS -->
     <div class="card shadow-sm mb-4">
-        <div class="card-header bg-primary text-white">
-            Consulta de libros
-        </div>
 
-        <div class="card-body">
-            <div class="row g-2 mb-3">
-                <div class="col-md-10">
-                    <input 
-                        type="text" 
-                        class="form-control"
-                        placeholder="Buscar por título, ISBN, editorial, categoría o autor"
-                        [(ngModel)]="textoBuscar"
-                        name="textoBuscar"
-                        (keyup.enter)="buscarLibros()">
-                </div>
+      <div
+        class="card-header"
+        [ngClass]="editandoUsuario
+          ? 'bg-warning'
+          : 'bg-dark text-white'">
 
-                <div class="col-md-2">
-                    <button class="btn btn-primary w-100" (click)="buscarLibros()">
-                        Buscar
-                    </button>
-                </div>
+        {{ editandoUsuario
+          ? 'Editar usuario'
+          : 'Registrar usuario' }}
+      </div>
+
+      <div class="card-body">
+
+        <form (ngSubmit)="guardarUsuario()">
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Nombre *
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="nombreUsuario"
+                [(ngModel)]="formularioUsuario.nombre">
             </div>
 
-            <div *ngIf="cargando" class="text-center text-muted">
-                Cargando libros...
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Apellido paterno *
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="apellidoPaternoUsuario"
+                [(ngModel)]="formularioUsuario.apellido_paterno">
             </div>
 
-            <div class="table-responsive" *ngIf="!cargando">
-                <table class="table table-bordered table-hover align-middle">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Título</th>
-                            <th>Categoría</th>
-                            <th>Autor</th>
-                            <th>Editorial</th>
-                            <th>Disponibles</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Apellido materno
+              </label>
 
-                    <tbody>
-                        <tr *ngFor="let libro of libros">
-                            <td class="text-center">{{ libro.id_libro }}</td>
-                            <td>{{ libro.titulo }}</td>
-                            <td>{{ libro.nombre_categoria }}</td>
-                            <td>{{ libro.nombre_autor }}</td>
-                            <td>{{ libro.editorial }}</td>
-                            <td class="text-center">{{ libro.ejemplares_disponibles }}</td>
-                            <td class="text-center">
-                                <span [class]="obtenerClaseEstado(libro.estado)">
-                                    {{ libro.estado }}
-                                </span>
-                            </td>
-                        </tr>
-
-                        <tr *ngIf="libros.length === 0">
-                            <td colspan="7" class="text-center">
-                                No hay libros para mostrar
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+              <input
+                type="text"
+                class="form-control"
+                name="apellidoMaternoUsuario"
+                [(ngModel)]="formularioUsuario.apellido_materno">
             </div>
-        </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Correo electrónico *
+              </label>
+
+              <input
+                type="email"
+                class="form-control"
+                name="emailUsuario"
+                [(ngModel)]="formularioUsuario.email">
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">
+                Teléfono
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="telefonoUsuario"
+                [(ngModel)]="formularioUsuario.telefono">
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">
+                Contraseña
+                <span *ngIf="!editandoUsuario">*</span>
+              </label>
+
+              <input
+                type="password"
+                class="form-control"
+                name="passwordUsuario"
+                [(ngModel)]="formularioUsuario.password">
+
+              <small
+                *ngIf="editandoUsuario"
+                class="text-muted">
+                Déjala vacía para conservar la actual.
+              </small>
+            </div>
+
+            <div class="col-md-2 mb-3">
+              <label class="form-label">
+                Rol *
+              </label>
+
+              <select
+                class="form-select"
+                name="rolUsuario"
+                [(ngModel)]="formularioUsuario.id_rol">
+
+                <option [ngValue]="0">
+                  Seleccionar
+                </option>
+
+                <option
+                  *ngFor="let rol of roles"
+                  [ngValue]="rol.id_rol">
+
+                  {{ rol.nombre_rol }}
+                </option>
+
+              </select>
+            </div>
+
+          </div>
+
+          <div
+            class="row"
+            *ngIf="editandoUsuario">
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Estado
+              </label>
+
+              <select
+                class="form-select"
+                name="estadoUsuario"
+                [(ngModel)]="formularioUsuario.estado">
+
+                <option value="Activo">
+                  Activo
+                </option>
+
+                <option value="Inactivo">
+                  Inactivo
+                </option>
+
+              </select>
+            </div>
+
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-success">
+
+            {{ editandoUsuario
+              ? 'Guardar cambios'
+              : 'Registrar usuario' }}
+          </button>
+
+          <button
+            *ngIf="editandoUsuario"
+            type="button"
+            class="btn btn-secondary ms-2"
+            (click)="cancelarEdicionUsuario()">
+
+            Cancelar edición
+          </button>
+
+        </form>
+      </div>
     </div>
 
-    <!-- PRÉSTAMOS ACTIVOS -->
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-primary text-white">
+        Usuarios registrados
+      </div>
+
+      <div class="card-body">
+
+        <div
+          *ngIf="cargandoUsuarios"
+          class="text-center py-4">
+
+          Cargando usuarios...
+        </div>
+
+        <div
+          *ngIf="!cargandoUsuarios"
+          class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Nombre completo</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let usuario of usuarios">
+
+                <td class="text-center">
+                  {{ usuario.id_usuario }}
+                </td>
+
+                <td>
+                  {{ usuario.nombre }}
+                  {{ usuario.apellido_paterno }}
+                  {{ usuario.apellido_materno }}
+                </td>
+
+                <td>
+                  {{ usuario.email }}
+                </td>
+
+                <td>
+                  {{ usuario.telefono || 'Sin teléfono' }}
+                </td>
+
+                <td>
+                  {{ usuario.nombre_rol }}
+                </td>
+
+                <td class="text-center">
+                  <span
+                    [class]="obtenerClaseEstado(usuario.estado)">
+
+                    {{ usuario.estado }}
+                  </span>
+                </td>
+
+                <td class="text-center acciones">
+
+                  <button
+                    type="button"
+                    class="btn btn-warning btn-sm"
+                    (click)="editarUsuario(usuario)">
+
+                    Editar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    [disabled]="usuario.estado === 'Inactivo'"
+                    (click)="desactivarUsuario(usuario)">
+
+                    Desactivar
+                  </button>
+
+                </td>
+              </tr>
+
+              <tr *ngIf="usuarios.length === 0">
+                <td
+                  colspan="7"
+                  class="text-center">
+
+                  No hay usuarios registrados.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================================================= -->
+  <!-- LIBROS                                            -->
+  <!-- ================================================= -->
+
+  <section *ngIf="seccionActiva === 'libros'">
+
+    <div class="encabezado-seccion mb-4">
+      <h1>Administración de libros</h1>
+
+      <p class="text-muted">
+        Consumo de la API Libros
+      </p>
+    </div>
+
     <div class="card shadow-sm mb-4">
-        <div class="card-header bg-warning">
-            Préstamos activos
-        </div>
 
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Alumno</th>
-                            <th>Libro</th>
-                            <th>Fecha préstamo</th>
-                            <th>Fecha estimada</th>
-                            <th>Cantidad</th>
-                            <th>Estado</th>
-                            <th>Acción</th>
-                        </tr>
-                    </thead>
+      <div
+        class="card-header"
+        [ngClass]="editandoLibro
+          ? 'bg-warning'
+          : 'bg-dark text-white'">
 
-                    <tbody>
-                        <tr *ngFor="let prestamo of prestamosActivos">
-                            <td class="text-center">{{ prestamo.id_prestamo }}</td>
-                            <td>{{ prestamo.usuario }}</td>
-                            <td>{{ prestamo.libro }}</td>
-                            <td class="text-center">{{ prestamo.fecha_prestamo }}</td>
-                            <td class="text-center">{{ prestamo.fecha_devolucion_estimada }}</td>
-                            <td class="text-center">{{ prestamo.cantidad }}</td>
-                            <td class="text-center">
-                                <span [class]="obtenerClaseEstado(prestamo.estado)">
-                                    {{ prestamo.estado }}
-                                </span>
-                            </td>
-                            <td class="text-center">
-                                <button 
-                                    class="btn btn-sm btn-success"
-                                    (click)="devolverPrestamo(prestamo.id_prestamo)">
-                                    Devolver
-                                </button>
-                            </td>
-                        </tr>
+        {{ editandoLibro
+          ? 'Editar libro'
+          : 'Registrar libro' }}
+      </div>
 
-                        <tr *ngIf="prestamosActivos.length === 0">
-                            <td colspan="8" class="text-center">
-                                No hay préstamos activos
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+      <div class="card-body">
+
+        <form (ngSubmit)="guardarLibro()">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">
+                Título *
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="tituloLibro"
+                [(ngModel)]="formularioLibro.titulo">
             </div>
-        </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">
+                ISBN
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="isbnLibro"
+                [(ngModel)]="formularioLibro.isbn">
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">
+                Año
+              </label>
+
+              <input
+                type="number"
+                class="form-control"
+                name="anioLibro"
+                min="1000"
+                max="2100"
+                [(ngModel)]="formularioLibro.anio_publicacion">
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Editorial
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="editorialLibro"
+                [(ngModel)]="formularioLibro.editorial">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Categoría *
+              </label>
+
+              <select
+                class="form-select"
+                name="categoriaLibro"
+                [(ngModel)]="formularioLibro.id_categoria">
+
+                <option [ngValue]="0">
+                  Seleccionar
+                </option>
+
+                <option
+                  *ngFor="let categoria of categorias"
+                  [ngValue]="categoria.id_categoria">
+
+                  {{ categoria.nombre_categoria }}
+                </option>
+
+              </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Autor *
+              </label>
+
+              <select
+                class="form-select"
+                name="autorLibro"
+                [(ngModel)]="formularioLibro.id_autor">
+
+                <option [ngValue]="0">
+                  Seleccionar
+                </option>
+
+                <option
+                  *ngFor="let autor of autores"
+                  [ngValue]="autor.id_autor">
+
+                  {{ autor.nombre_autor }}
+                </option>
+
+              </select>
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Ejemplares totales *
+              </label>
+
+              <input
+                type="number"
+                class="form-control"
+                name="totalesLibro"
+                min="1"
+                [(ngModel)]="formularioLibro.ejemplares_totales">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Ejemplares disponibles *
+              </label>
+
+              <input
+                type="number"
+                class="form-control"
+                name="disponiblesLibro"
+                min="0"
+                [(ngModel)]="formularioLibro.ejemplares_disponibles">
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Estado
+              </label>
+
+              <select
+                class="form-select"
+                name="estadoLibro"
+                [(ngModel)]="formularioLibro.estado">
+
+                <option value="Disponible">
+                  Disponible
+                </option>
+
+                <option value="Agotado">
+                  Agotado
+                </option>
+
+                <option value="Inactivo">
+                  Inactivo
+                </option>
+
+              </select>
+            </div>
+
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-success">
+
+            {{ editandoLibro
+              ? 'Guardar cambios'
+              : 'Registrar libro' }}
+          </button>
+
+          <button
+            *ngIf="editandoLibro"
+            type="button"
+            class="btn btn-secondary ms-2"
+            (click)="cancelarEdicionLibro()">
+
+            Cancelar edición
+          </button>
+
+        </form>
+      </div>
     </div>
 
-    <!-- HISTORIAL -->
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-primary text-white">
+        Catálogo de libros
+      </div>
+
+      <div class="card-body">
+
+        <div class="row g-2 mb-3">
+
+          <div class="col-md-8">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Buscar por título, ISBN, editorial, categoría o autor"
+              [(ngModel)]="textoBuscarLibro"
+              (keyup.enter)="buscarLibros()">
+          </div>
+
+          <div class="col-md-2">
+            <button
+              type="button"
+              class="btn btn-primary w-100"
+              (click)="buscarLibros()">
+
+              Buscar
+            </button>
+          </div>
+
+          <div class="col-md-2">
+            <button
+              type="button"
+              class="btn btn-secondary w-100"
+              (click)="limpiarBusquedaLibros()">
+
+              Mostrar todos
+            </button>
+          </div>
+
+        </div>
+
+        <div
+          *ngIf="cargandoLibros"
+          class="text-center py-4">
+
+          Cargando libros...
+        </div>
+
+        <div
+          *ngIf="!cargandoLibros"
+          class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>ISBN</th>
+                <th>Categoría</th>
+                <th>Autor</th>
+                <th>Totales</th>
+                <th>Disponibles</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let libro of libros">
+
+                <td class="text-center">
+                  {{ libro.id_libro }}
+                </td>
+
+                <td>
+                  <strong>{{ libro.titulo }}</strong>
+
+                  <br>
+
+                  <small class="text-muted">
+                    {{ libro.editorial || 'Sin editorial' }}
+                    ·
+                    {{ libro.anio_publicacion || 'Sin año' }}
+                  </small>
+                </td>
+
+                <td>
+                  {{ libro.isbn || 'Sin ISBN' }}
+                </td>
+
+                <td>
+                  {{ libro.nombre_categoria }}
+                </td>
+
+                <td>
+                  {{ libro.nombre_autor }}
+                </td>
+
+                <td class="text-center">
+                  {{ libro.ejemplares_totales }}
+                </td>
+
+                <td class="text-center">
+                  {{ libro.ejemplares_disponibles }}
+                </td>
+
+                <td class="text-center">
+                  <span
+                    [class]="obtenerClaseEstado(libro.estado)">
+
+                    {{ libro.estado }}
+                  </span>
+                </td>
+
+                <td class="text-center acciones">
+
+                  <button
+                    type="button"
+                    class="btn btn-warning btn-sm"
+                    (click)="editarLibro(libro)">
+
+                    Editar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    [disabled]="libro.estado === 'Inactivo'"
+                    (click)="desactivarLibro(libro)">
+
+                    Desactivar
+                  </button>
+
+                </td>
+              </tr>
+
+              <tr *ngIf="libros.length === 0">
+                <td
+                  colspan="9"
+                  class="text-center">
+
+                  No se encontraron libros.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================================================= -->
+  <!-- PRÉSTAMOS                                         -->
+  <!-- ================================================= -->
+
+  <section *ngIf="seccionActiva === 'prestamos'">
+
+    <div class="encabezado-seccion mb-4">
+      <h1>Administración de préstamos</h1>
+
+      <p class="text-muted">
+        Consumo de las APIs Usuarios, Libros y Préstamos
+      </p>
+    </div>
+
     <div class="card shadow-sm mb-4">
-        <div class="card-header bg-secondary text-white">
-            Historial por alumno
-        </div>
 
-        <div class="card-body">
+      <div class="card-header bg-dark text-white">
+        Registrar préstamo
+      </div>
 
-            <div class="row g-2 mb-3">
-                <div class="col-md-10">
-                    <select class="form-select" [(ngModel)]="idUsuarioHistorial" name="idUsuarioHistorial">
-                        <option [ngValue]="0">Seleccione un alumno</option>
-                        <option *ngFor="let alumno of alumnos" [ngValue]="alumno.id_usuario">
-                            {{ alumno.nombre }} {{ alumno.apellido_paterno }} - {{ alumno.email }}
-                        </option>
-                    </select>
-                </div>
+      <div class="card-body">
 
-                <div class="col-md-2">
-                    <button class="btn btn-secondary w-100" (click)="consultarHistorial()">
-                        Consultar
-                    </button>
-                </div>
+        <form (ngSubmit)="registrarPrestamo()">
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Alumno *
+              </label>
+
+              <select
+                class="form-select"
+                name="usuarioPrestamo"
+                [(ngModel)]="formularioPrestamo.id_usuario">
+
+                <option [ngValue]="0">
+                  Seleccionar alumno
+                </option>
+
+                <option
+                  *ngFor="let alumno of alumnosActivos"
+                  [ngValue]="alumno.id_usuario">
+
+                  {{ alumno.nombre }}
+                  {{ alumno.apellido_paterno }}
+                  - {{ alumno.email }}
+                </option>
+
+              </select>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Libro</th>
-                            <th>Fecha préstamo</th>
-                            <th>Fecha estimada</th>
-                            <th>Fecha real</th>
-                            <th>Cantidad</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">
+                Libro *
+              </label>
 
-                    <tbody>
-                        <tr *ngFor="let prestamo of historial">
-                            <td class="text-center">{{ prestamo.id_prestamo }}</td>
-                            <td>{{ prestamo.libro }}</td>
-                            <td class="text-center">{{ prestamo.fecha_prestamo }}</td>
-                            <td class="text-center">{{ prestamo.fecha_devolucion_estimada }}</td>
-                            <td class="text-center">{{ prestamo.fecha_devolucion_real || 'Pendiente' }}</td>
-                            <td class="text-center">{{ prestamo.cantidad }}</td>
-                            <td class="text-center">
-                                <span [class]="obtenerClaseEstado(prestamo.estado)">
-                                    {{ prestamo.estado }}
-                                </span>
-                            </td>
-                        </tr>
+              <select
+                class="form-select"
+                name="libroPrestamo"
+                [(ngModel)]="formularioPrestamo.id_libro">
 
-                        <tr *ngIf="historial.length === 0">
-                            <td colspan="7" class="text-center">
-                                Selecciona un alumno para consultar su historial
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <option [ngValue]="0">
+                  Seleccionar libro
+                </option>
+
+                <option
+                  *ngFor="let libro of librosDisponibles"
+                  [ngValue]="libro.id_libro">
+
+                  {{ libro.titulo }}
+                  - Disponibles:
+                  {{ libro.ejemplares_disponibles }}
+                </option>
+
+              </select>
             </div>
 
-        </div>
+            <div class="col-md-2 mb-3">
+              <label class="form-label">
+                Cantidad *
+              </label>
+
+              <input
+                type="number"
+                class="form-control"
+                name="cantidadPrestamo"
+                min="1"
+                [(ngModel)]="formularioPrestamo.cantidad">
+            </div>
+
+            <div class="col-md-2 mb-3">
+              <label class="form-label">
+                Fecha estimada *
+              </label>
+
+              <input
+                type="date"
+                class="form-control"
+                name="fechaPrestamo"
+                [(ngModel)]="formularioPrestamo.fecha_devolucion_estimada">
+            </div>
+
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-success">
+
+            Registrar préstamo
+          </button>
+
+        </form>
+      </div>
     </div>
 
-</div>
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-warning d-flex justify-content-between align-items-center">
+
+        <span>Préstamos activos</span>
+
+        <button
+          type="button"
+          class="btn btn-dark btn-sm"
+          (click)="actualizarVencidos()">
+
+          Revisar vencidos
+        </button>
+      </div>
+
+      <div class="card-body">
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Alumno</th>
+                <th>Libro</th>
+                <th>Préstamo</th>
+                <th>Fecha límite</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let prestamo of prestamosActivos">
+
+                <td class="text-center">
+                  {{ prestamo.id_prestamo }}
+                </td>
+
+                <td>
+                  {{ prestamo.usuario }}
+                </td>
+
+                <td>
+                  {{ prestamo.libro }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_prestamo) }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_devolucion_estimada) }}
+                </td>
+
+                <td class="text-center">
+                  {{ prestamo.cantidad }}
+                </td>
+
+                <td class="text-center">
+                  <span
+                    [class]="obtenerClaseEstado(prestamo.estado)">
+
+                    {{ prestamo.estado }}
+                  </span>
+                </td>
+
+                <td class="text-center">
+                  <button
+                    type="button"
+                    class="btn btn-success btn-sm"
+                    (click)="devolverPrestamo(prestamo)">
+
+                    Devolver
+                  </button>
+                </td>
+              </tr>
+
+              <tr *ngIf="prestamosActivos.length === 0">
+                <td
+                  colspan="8"
+                  class="text-center">
+
+                  No hay préstamos activos.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header bg-secondary text-white">
+        Historial por alumno
+      </div>
+
+      <div class="card-body">
+
+        <div class="row g-2 mb-3">
+
+          <div class="col-md-10">
+            <select
+              class="form-select"
+              [(ngModel)]="idUsuarioHistorial">
+
+              <option [ngValue]="0">
+                Seleccionar alumno
+              </option>
+
+              <option
+                *ngFor="let alumno of alumnosActivos"
+                [ngValue]="alumno.id_usuario">
+
+                {{ alumno.nombre }}
+                {{ alumno.apellido_paterno }}
+                - {{ alumno.email }}
+              </option>
+
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <button
+              type="button"
+              class="btn btn-secondary w-100"
+              (click)="consultarHistorial()">
+
+              Consultar
+            </button>
+          </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Libro</th>
+                <th>Préstamo</th>
+                <th>Fecha límite</th>
+                <th>Devolución real</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let prestamo of historialUsuario">
+
+                <td class="text-center">
+                  {{ prestamo.id_prestamo }}
+                </td>
+
+                <td>
+                  {{ prestamo.libro }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_prestamo) }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_devolucion_estimada) }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_devolucion_real) }}
+                </td>
+
+                <td class="text-center">
+                  {{ prestamo.cantidad }}
+                </td>
+
+                <td class="text-center">
+                  <span
+                    [class]="obtenerClaseEstado(prestamo.estado)">
+
+                    {{ prestamo.estado }}
+                  </span>
+                </td>
+              </tr>
+
+              <tr *ngIf="historialUsuario.length === 0">
+                <td
+                  colspan="7"
+                  class="text-center">
+
+                  Selecciona un alumno para consultar su historial.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+
+      <div class="card-header bg-primary text-white">
+        Historial general de préstamos
+      </div>
+
+      <div class="card-body">
+
+        <div
+          *ngIf="cargandoPrestamos"
+          class="text-center py-4">
+
+          Cargando préstamos...
+        </div>
+
+        <div
+          *ngIf="!cargandoPrestamos"
+          class="table-responsive">
+
+          <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Alumno</th>
+                <th>Libro</th>
+                <th>Préstamo</th>
+                <th>Fecha límite</th>
+                <th>Devolución real</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let prestamo of prestamos">
+
+                <td class="text-center">
+                  {{ prestamo.id_prestamo }}
+                </td>
+
+                <td>
+                  {{ prestamo.usuario }}
+                </td>
+
+                <td>
+                  {{ prestamo.libro }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_prestamo) }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_devolucion_estimada) }}
+                </td>
+
+                <td class="text-center">
+                  {{ formatearFecha(prestamo.fecha_devolucion_real) }}
+                </td>
+
+                <td class="text-center">
+                  <span
+                    [class]="obtenerClaseEstado(prestamo.estado)">
+
+                    {{ prestamo.estado }}
+                  </span>
+                </td>
+              </tr>
+
+              <tr *ngIf="prestamos.length === 0">
+                <td
+                  colspan="7"
+                  class="text-center">
+
+                  No hay préstamos registrados.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="pie-pagina text-center">
+  Sistema de Biblioteca · Angular 21 · Microservicios REST
+</footer>

@@ -1,24 +1,127 @@
-h1 {
-    font-weight: 700;
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  color: #ffffff;
+  border: 0;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  border: 0;
+  text-align: left;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
+
+.nav-link.active {
+  font-weight: 700;
+}
+
+.encabezado-seccion h1 {
+  font-weight: 750;
+  margin-bottom: 0.35rem;
 }
 
 .card {
-    border-radius: 10px;
+  border: 0;
+  border-radius: 0.8rem;
 }
 
 .card-header {
-    font-weight: 600;
+  border-radius: 0.8rem 0.8rem 0 0;
+  font-weight: 650;
+}
+
+.tarjeta-resumen {
+  border-left: 5px solid #0d6efd;
+}
+
+.tarjeta-resumen h2 {
+  font-size: 2.2rem;
+  font-weight: 750;
+  margin: 0;
+}
+
+.modulo-inicio {
+  min-height: 160px;
+  padding: 1.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.modulo-inicio:hover {
+  transform: translateY(-3px);
+  border-color: #0d6efd;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.09);
+}
+
+.modulo-inicio h5 {
+  font-weight: 700;
+}
+
+.modulo-inicio p {
+  color: #6c757d;
+  margin-bottom: 0;
 }
 
 .table th {
-    text-align: center;
-    vertical-align: middle;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 .table td {
-    vertical-align: middle;
+  vertical-align: middle;
 }
 
 .badge {
-    font-size: 0.85rem;
+  min-width: 80px;
+  padding: 0.5rem 0.65rem;
+}
+
+.acciones {
+  white-space: nowrap;
+}
+
+.acciones .btn {
+  margin: 0.15rem;
+}
+
+.pie-pagina {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background-color: #212529;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .encabezado-seccion h1 {
+    font-size: 1.75rem;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .acciones {
+    white-space: normal;
+  }
+
+  .acciones .btn {
+    display: block;
+    width: 100%;
+    margin: 0.25rem 0;
+  }
 }
